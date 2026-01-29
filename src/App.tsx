@@ -1,7 +1,16 @@
-// const initialItems = [
-//   { id: 1, description: 'Passports', quantity: 2, packed: false },
-//   { id: 2, description: 'Socks', quantity: 12, packed: false },
-// ];
+const initialItems = [
+  { id: 1, description: 'Passports', quantity: 2, packed: false },
+  { id: 2, description: 'Socks', quantity: 12, packed: true },
+  { id: 3, description: 'Charger', quantity: 1, packed: false },
+];
+
+interface Item {
+  id: number;
+  description: string;
+  quantity: number;
+  packed: boolean;
+}
+
 export default function App() {
   return (
     <div className="app">
@@ -24,9 +33,34 @@ function Form() {
     </div>
   );
 }
+
 function PackingList() {
-  return <div className="list">LIST</div>;
+  return (
+    <div className="list">
+      <ul>
+        {
+          /* List items will go here */
+          initialItems.map((initialItem: Item) => (
+            <Item item={initialItem} />
+          ))
+        }
+      </ul>
+    </div>
+  );
 }
+
+function Item({ item }: { item: Item }) {
+  return (
+    <li>
+      <input type="checkbox" />
+      <span className={item.packed ? 'item-packed' : ''}>
+        {item.quantity} {item.description}
+      </span>
+      <button>❌</button>
+    </li>
+  );
+}
+
 function Stats() {
   return (
     <footer className="stats">
