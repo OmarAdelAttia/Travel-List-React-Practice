@@ -1,0 +1,11 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.stats {
+  text-align: center;
+
+  background-color: vars.$bg-success;
+
+  @include mixins.font($weight: 700);
+  @include mixins.padding(3.2rem, 0);
+}

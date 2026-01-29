@@ -1,0 +1,26 @@
+// @use '../abstracts/fonts' as *;
+@use '../abstracts/mixins' as mixins;
+@use '../abstracts/variables' as vars;
+
+body {
+  color: vars.$color-primary;
+
+  @include mixins.font($size: 2.4rem, $weight: 500, $family: 'Quicksand, sans-serif');
+}
+
+h1 {
+  text-align: center;
+  word-spacing: 30px;
+  letter-spacing: -5px;
+  text-transform: uppercase;
+
+  background-color: vars.$bg-secondary;
+
+  @include mixins.padding(2.4rem, 0);
+  @include mixins.font($size: 8rem, $weight: 400, $family: 'Monoton, cursive');
+}
+
+h3 {
+  @include mixins.font($size: 2.4rem);
+  @include mixins.margin($right: 1.6rem);
+}

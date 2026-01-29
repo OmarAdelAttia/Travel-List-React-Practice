@@ -1,0 +1,52 @@
+@use '../abstracts/mixins' as mixins;
+@use '../abstracts/variables' as vars;
+
+.list {
+  color: vars.$color-light;
+  background-color: vars.$bg-primary;
+
+  @include mixins.padding(4rem, 0);
+  @include mixins.flex($direction: column, $justify: space-between, $align: center, $gap: 3.2rem);
+}
+
+.actions button,
+.list select {
+  text-transform: uppercase;
+
+  @include mixins.margin(0, 0.8rem);
+  @include mixins.padding(0.8rem, 2.4rem);
+  @include mixins.font($size: 1.4rem, $weight: 700);
+}
+
+.list ul {
+  overflow: scroll;
+  list-style: none;
+
+  @include mixins.size($width: 80%);
+  @include mixins.grid(
+    $gap: 1.2rem,
+    $alignContent: start,
+    $justifyContent: center,
+    $columns: repeat(auto-fit, minmax(250px, 1fr))
+  );
+}
+
+.list li {
+  @include mixins.flex($align: center, $gap: 1.2rem);
+}
+
+input[type='checkbox'] {
+  accent-color: vars.$color-accent;
+
+  @include mixins.size(2rem, 2rem);
+}
+
+.list li button {
+  border: none;
+  cursor: pointer;
+  background: none;
+  transform: translateY(2px);
+
+  @include mixins.padding(0.8rem);
+  @include mixins.font($size: 1.8rem);
+}

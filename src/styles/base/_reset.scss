@@ -1,0 +1,11 @@
+@use '../abstracts/mixins' as mixins;
+
+* {
+  box-sizing: border-box;
+  @include mixins.margin(0);
+  @include mixins.padding(0);
+}
+
+html {
+  @include mixins.font($size: 62.5%);
+}
