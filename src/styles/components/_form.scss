@@ -6,24 +6,29 @@
 
   @include mixins.padding(2.8rem, 0);
   @include mixins.flex($justify: center, $align: center, $gap: 0.8rem);
-}
 
-.add-form button {
-  text-transform: uppercase;
+  button,
+  select,
+  input {
+    border: none;
+    cursor: pointer;
+    border-radius: 10rem;
 
-  background-color: vars.$bg-success;
-}
+    color: vars.$color-primary;
+    background-color: vars.$bg-light;
 
-button,
-select,
-input {
-  border: none;
-  cursor: pointer;
-  border-radius: 10rem;
+    @include mixins.padding(1.2rem, 3.2rem);
+    @include mixins.font($size: 1.8rem, $weight: 700, $family: 'inherit');
+  }
 
-  color: vars.$color-primary;
-  background-color: vars.$bg-light;
+  button {
+    text-transform: uppercase;
 
-  @include mixins.padding(1.2rem, 3.2rem);
-  @include mixins.font($size: 1.8rem, $weight: 700, $family: 'inherit');
+    background-color: vars.$bg-success;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
 }

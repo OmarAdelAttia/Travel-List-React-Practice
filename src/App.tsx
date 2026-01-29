@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const initialItems = [
   { id: 1, description: 'Passports', quantity: 2, packed: false },
   { id: 2, description: 'Socks', quantity: 12, packed: true },
@@ -27,10 +29,60 @@ function Logo() {
 }
 
 function Form() {
+  const [quantity, setQuantity] = useState<number>(1);
+  const [description, setDescription] = useState<string>('');
+
+  const submitHandler = (e) => {
+    // prevent the default behavior of form submission
+    e.preventDefault();
+
+    // check the description before adding
+    if (!description) return;
+
+    // create new item
+    const newItem: Item = {
+      id: Date.now(),
+      description,
+      quantity,
+      packed: false,
+    };
+    console.log(newItem);
+
+    // reset the form
+    setQuantity(1);
+    setDescription('');
+  };
+
   return (
-    <div className="add-form">
+    <form className="add-form" onSubmit={submitHandler}>
       <h3>What do you need for you 😍 🛫?</h3>
-    </div>
+      <select
+        name="itemsNumber"
+        id="itemsNumber"
+        value={quantity}
+        onChange={(e: React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) =>
+          setQuantity(Number(e.target.value))
+        }
+      >
+        {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => (
+          <option value={num} key={num}>
+            {num}
+          </option>
+        ))}
+      </select>
+      <input
+        type="text"
+        name="itemDescription"
+        id="itemDescription"
+        placeholder="Item..."
+        value={description}
+        onChange={(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
+          setDescription(e.target.value)
+        }
+      />
+      {/* recheck the description before adding */}
+      <button disabled={!description}>Add</button>
+    </form>
   );
 }
 
@@ -41,7 +93,7 @@ function PackingList() {
         {
           /* List items will go here */
           initialItems.map((initialItem: Item) => (
-            <Item item={initialItem} />
+            <Item item={initialItem} key={initialItem.id} />
           ))
         }
       </ul>
