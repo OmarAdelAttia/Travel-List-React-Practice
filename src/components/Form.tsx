@@ -36,7 +36,7 @@ export function Form({ onAddItems }: { onAddItems: (item: PackingItem) => void }
 
   return (
     <form className="add-form" onSubmit={submitHandler}>
-      <h3>What do you need for you 😍 🛫?</h3>
+      <h3>What do you need for you 😍 🛫 trip?</h3>
       <select name="itemsNumber" id="itemsNumber" value={quantity} onChange={quantityHandler}>
         {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => (
           <option value={num} key={num}>

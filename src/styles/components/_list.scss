@@ -24,6 +24,12 @@
   li {
     @include mixins.flex($align: center, $gap: 1.2rem);
 
+    input[type='checkbox'] {
+      accent-color: vars.$color-accent;
+
+      @include mixins.size(2rem, 2rem);
+    }
+
     button {
       border: none;
       cursor: pointer;
@@ -34,19 +40,31 @@
       @include mixins.font($size: 1.8rem);
     }
   }
-}
 
-.actions button,
-.list select {
-  text-transform: uppercase;
+  .actions button,
+  select {
+    text-transform: uppercase;
+    border-radius: 10rem;
 
-  @include mixins.margin(0, 0.8rem);
-  @include mixins.padding(0.8rem, 2.4rem);
-  @include mixins.font($size: 1.4rem, $weight: 700);
-}
+    color: vars.$color-primary;
+    background-color: vars.$bg-light;
 
-input[type='checkbox'] {
-  accent-color: vars.$color-accent;
+    @include mixins.margin(0, 0.8rem);
+    @include mixins.padding(0.8rem, 2.4rem);
+    @include mixins.font($size: 1.4rem, $weight: 700);
+  }
 
-  @include mixins.size(2rem, 2rem);
+  select {
+    appearance: none; /* Chrome, Safari, Edge */
+    -webkit-appearance: none;
+    -moz-appearance: none; /* Firefox */
+    &::-ms-expand {
+      display: none;
+    }
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }

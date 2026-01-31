@@ -48,15 +48,25 @@ export function PackingList({
       </ul>
 
       <div className="actions">
-        <select name="sort" id="sort" value={sortBy} onChange={sortByHandler}>
+        <select
+          name="sort"
+          id="sort"
+          value={sortBy}
+          onChange={sortByHandler}
+          disabled={items.length === 0}
+        >
           <option value="input">Sort by input order</option>
           <option value="description">Sort by description</option>
           <option value="packed">Sort by packed status</option>
         </select>
-        <button type="button" onClick={clearHandler}>
+        <button type="button" onClick={clearHandler} disabled={items.length === 0}>
           Clear List
         </button>
-        <button type="button" onClick={unpackHandler}>
+        <button
+          type="button"
+          onClick={unpackHandler}
+          disabled={items.every((item) => !item.packed)}
+        >
           Mark All as Unpacked
         </button>
       </div>
