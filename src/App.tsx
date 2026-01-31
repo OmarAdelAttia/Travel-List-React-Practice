@@ -24,6 +24,9 @@ export default function App() {
     );
   };
 
+  const totalItems = items.length;
+  const packedItems = items.filter((item) => item.packed).length;
+
   return (
     <div className="app">
       <Logo />
@@ -33,7 +36,7 @@ export default function App() {
         onDeleteItem={handleDeleteItem}
         onPackedItem={handlePackedItem}
       />
-      <Stats />
+      <Stats itemsNum={totalItems} packedItemsNum={packedItems} />
     </div>
   );
 }
@@ -149,10 +152,16 @@ function Item({
   );
 }
 
-function Stats() {
+function Stats({ itemsNum, packedItemsNum }: { itemsNum: number; packedItemsNum: number }) {
+  const packedPercentage = itemsNum === 0 ? 0 : Math.round((packedItemsNum / itemsNum) * 100);
+
   return (
     <footer className="stats">
-      <em>🧳 You have X items on your list, and you already packed X (X%)</em>
+      <em>
+        {packedPercentage === 100
+          ? 'You are ready to go! 🛫'
+          : `🧳 You have ${itemsNum} items on your list, and you already packed ${packedItemsNum} (${packedPercentage}%)`}
+      </em>
     </footer>
   );
 }
