@@ -20,11 +20,25 @@ export default function App() {
     setItems((prevItems) => [...prevItems, item]);
   };
 
+  const handleDeleteItem = (id: number) => {
+    setItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  };
+
+  const handlePackedItem = (id: number) => {
+    setItems((prevItems) =>
+      prevItems.map((item) => (item.id === id ? { ...item, packed: !item.packed } : item))
+    );
+  };
+
   return (
     <div className="app">
       <Logo />
       <Form onAddItems={handleAddItem} />
-      <PackingList oldItems={items} />
+      <PackingList
+        oldItems={items}
+        onDeleteItem={handleDeleteItem}
+        onPackedItem={handlePackedItem}
+      />
       <Stats />
     </div>
   );
@@ -37,6 +51,14 @@ function Logo() {
 function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
   const [quantity, setQuantity] = useState<number>(1);
   const [description, setDescription] = useState<string>('');
+
+  const quantityHandler = (e: React.ChangeEvent<HTMLSelectElement>): void => {
+    setQuantity(Number(e.target.value));
+  };
+
+  const descriptionHandler = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    setDescription(e.target.value);
+  };
 
   const submitHandler = (e: React.FormEvent<HTMLFormElement>): void => {
     // prevent the default behavior of form submission
@@ -62,14 +84,7 @@ function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
   return (
     <form className="add-form" onSubmit={submitHandler}>
       <h3>What do you need for you 😍 🛫?</h3>
-      <select
-        name="itemsNumber"
-        id="itemsNumber"
-        value={quantity}
-        onChange={(e: React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) =>
-          setQuantity(Number(e.target.value))
-        }
-      >
+      <select name="itemsNumber" id="itemsNumber" value={quantity} onChange={quantityHandler}>
         {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => (
           <option value={num} key={num}>
             {num}
@@ -82,9 +97,7 @@ function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
         id="itemDescription"
         placeholder="Item..."
         value={description}
-        onChange={(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
-          setDescription(e.target.value)
-        }
+        onChange={descriptionHandler}
       />
       {/* recheck the description before adding */}
       <button disabled={!description}>Add</button>
@@ -92,14 +105,27 @@ function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
   );
 }
 
-function PackingList({ oldItems }: { oldItems: Item[] }) {
+function PackingList({
+  oldItems,
+  onDeleteItem,
+  onPackedItem,
+}: {
+  oldItems: Item[];
+  onDeleteItem: (id: number) => void;
+  onPackedItem: (id: number) => void;
+}) {
   return (
     <div className="list">
       <ul>
         {
           /* List items will go here */
           oldItems.map((oldItem: Item) => (
-            <Item item={oldItem} key={oldItem.id} />
+            <Item
+              item={oldItem}
+              key={oldItem.id}
+              onDeleteItem={onDeleteItem}
+              onPackedItem={onPackedItem}
+            />
           ))
         }
       </ul>
@@ -107,14 +133,24 @@ function PackingList({ oldItems }: { oldItems: Item[] }) {
   );
 }
 
-function Item({ item }: { item: Item }) {
+function Item({
+  item,
+  onDeleteItem,
+  onPackedItem,
+}: {
+  item: Item;
+  onDeleteItem: (id: number) => void;
+  onPackedItem: (id: number) => void;
+}) {
   return (
     <li>
-      <input type="checkbox" />
+      <input type="checkbox" onChange={() => onPackedItem(item.id)} />
       <span className={item.packed ? 'item-packed' : ''}>
         {item.quantity} {item.description}
       </span>
-      <button>❌</button>
+      <button type="button" onClick={() => onDeleteItem(item.id)}>
+        ❌
+      </button>
     </li>
   );
 }
