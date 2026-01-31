@@ -1,11 +1,5 @@
 import { useState } from 'react';
 
-const initialItems = [
-  { id: 1, description: 'Passports', quantity: 2, packed: false },
-  { id: 2, description: 'Socks', quantity: 12, packed: true },
-  { id: 3, description: 'Charger', quantity: 1, packed: false },
-];
-
 interface Item {
   id: number;
   description: string;
@@ -144,7 +138,7 @@ function Item({
 }) {
   return (
     <li>
-      <input type="checkbox" onChange={() => onPackedItem(item.id)} />
+      <input type="checkbox" checked={item.packed} onChange={() => onPackedItem(item.id)} />
       <span className={item.packed ? 'item-packed' : ''}>
         {item.quantity} {item.description}
       </span>
