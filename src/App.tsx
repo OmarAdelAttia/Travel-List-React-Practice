@@ -155,6 +155,13 @@ function Item({
 function Stats({ itemsNum, packedItemsNum }: { itemsNum: number; packedItemsNum: number }) {
   const packedPercentage = itemsNum === 0 ? 0 : Math.round((packedItemsNum / itemsNum) * 100);
 
+  if (itemsNum === 0)
+    return (
+      <footer className="stats">
+        <em>Start adding some items to your packing list 🚀</em>
+      </footer>
+    );
+
   return (
     <footer className="stats">
       <em>
