@@ -14,11 +14,17 @@ interface Item {
 }
 
 export default function App() {
+  const [items, setItems] = useState<Item[]>([]);
+
+  const handleAddItem = (item: Item) => {
+    setItems((prevItems) => [...prevItems, item]);
+  };
+
   return (
     <div className="app">
       <Logo />
-      <Form />
-      <PackingList />
+      <Form onAddItems={handleAddItem} />
+      <PackingList oldItems={items} />
       <Stats />
     </div>
   );
@@ -28,11 +34,11 @@ function Logo() {
   return <h1>🌴 Far Away 🧳</h1>;
 }
 
-function Form() {
+function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
   const [quantity, setQuantity] = useState<number>(1);
   const [description, setDescription] = useState<string>('');
 
-  const submitHandler = (e) => {
+  const submitHandler = (e: React.FormEvent<HTMLFormElement>): void => {
     // prevent the default behavior of form submission
     e.preventDefault();
 
@@ -46,7 +52,7 @@ function Form() {
       quantity,
       packed: false,
     };
-    console.log(newItem);
+    onAddItems(newItem);
 
     // reset the form
     setQuantity(1);
@@ -86,14 +92,14 @@ function Form() {
   );
 }
 
-function PackingList() {
+function PackingList({ oldItems }: { oldItems: Item[] }) {
   return (
     <div className="list">
       <ul>
         {
           /* List items will go here */
-          initialItems.map((initialItem: Item) => (
-            <Item item={initialItem} key={initialItem.id} />
+          oldItems.map((oldItem: Item) => (
+            <Item item={oldItem} key={oldItem.id} />
           ))
         }
       </ul>
