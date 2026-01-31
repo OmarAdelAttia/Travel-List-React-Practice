@@ -31,11 +31,7 @@ export default function App() {
     <div className="app">
       <Logo />
       <Form onAddItems={handleAddItem} />
-      <PackingList
-        oldItems={items}
-        onDeleteItem={handleDeleteItem}
-        onPackedItem={handlePackedItem}
-      />
+      <PackingList items={items} onDeleteItem={handleDeleteItem} onPackedItem={handlePackedItem} />
       <Stats itemsNum={totalItems} packedItemsNum={packedItems} />
     </div>
   );
@@ -103,20 +99,43 @@ function Form({ onAddItems }: { onAddItems: (item: Item) => void }) {
 }
 
 function PackingList({
-  oldItems,
+  items,
   onDeleteItem,
   onPackedItem,
 }: {
-  oldItems: Item[];
+  items: Item[];
   onDeleteItem: (id: number) => void;
   onPackedItem: (id: number) => void;
 }) {
+  const [sortBy, setSortBy] = useState<string>('input');
+
+  const sortByHandler = (e: React.ChangeEvent<HTMLSelectElement>): void => {
+    setSortBy(e.target.value);
+  };
+
+  const sortedItems = [...items];
+  if (sortBy === 'description')
+    sortedItems.sort((a, b) => a.description.localeCompare(b.description));
+  else if (sortBy === 'packed') sortedItems.sort((a, b) => Number(a.packed) - Number(b.packed));
+
+  const clearHandler = (): void => {
+    if (window.confirm('Are you sure you want to clear the list?')) {
+      items.forEach((item) => onDeleteItem(item.id));
+    }
+  };
+
+  const unpackHandler = (): void => {
+    items.forEach((item) => {
+      if (item.packed) onPackedItem(item.id);
+    });
+  };
+
   return (
     <div className="list">
       <ul>
         {
           /* List items will go here */
-          oldItems.map((oldItem: Item) => (
+          sortedItems.map((oldItem: Item) => (
             <Item
               item={oldItem}
               key={oldItem.id}
@@ -126,6 +145,20 @@ function PackingList({
           ))
         }
       </ul>
+
+      <div className="actions">
+        <select name="sort" id="sort" value={sortBy} onChange={sortByHandler}>
+          <option value="input">Sort by input order</option>
+          <option value="description">Sort by description</option>
+          <option value="packed">Sort by packed status</option>
+        </select>
+        <button type="button" onClick={clearHandler}>
+          Clear List
+        </button>
+        <button type="button" onClick={unpackHandler}>
+          Mark All as Unpacked
+        </button>
+      </div>
     </div>
   );
 }
